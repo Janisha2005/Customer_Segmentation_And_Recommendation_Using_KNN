@@ -1,64 +1,46 @@
-# 🧠 Customer Segmentation & Product Recommendation using KNN
+# Customer Segmentation and Product Recommendation
 
-This project uses **unsupervised learning (KMeans)** for customer segmentation and **collaborative filtering (KNN)** for personalized product recommendations, based on historical transaction data from an e-commerce retail dataset.
+A data-science project that combines RFM-based customer segmentation with similarity-based product recommendations using e-commerce transaction data.
 
----
+## Objectives
 
-## 🚀 Project Goals
+- Describe customer purchasing behaviour using Recency, Frequency, and Monetary (RFM) features.
+- Group customers using KMeans clustering.
+- Explore product recommendations based on similar customers using K-Nearest Neighbours (KNN).
 
-- Segment customers based on **Recency, Frequency, and Monetary (RFM)** values
-- Cluster customers using **KMeans**
-- Recommend products to a customer based on similar users using **K-Nearest Neighbors (KNN)** collaborative filtering
+## Dataset fields
 
----
+The transaction data includes invoice number, stock code, product description, quantity, invoice date, unit price, customer ID, and country.
 
-## 📁 Dataset
+## Workflow
 
-- **Columns**: `InvoiceNo`, `StockCode`, `Description`, `Quantity`, `InvoiceDate`, `UnitPrice`, `CustomerID`, `Country`
+### 1. Data preparation and RFM features
 
----
+- Inspect missing customer identifiers and transaction records.
+- Handle returns or negative quantities according to the analysis rules.
+- Calculate recency, frequency, and monetary value per customer.
+- Scale the RFM features before clustering.
 
-## 🔧 Tech Stack
+### 2. Customer segmentation
 
-| Tool / Library | Use |
-|----------------|-----|
-| `Python` | Programming |
-| `Pandas`, `NumPy` | Data manipulation |
-| `Matplotlib`, `Seaborn` | EDA & Visualization |
-| `Scikit-learn` | ML Models (KMeans, KNN, Metrics) |
-| `Streamlit` | Web App UI (optional) |
+- Apply KMeans to the scaled RFM feature set.
+- Use the notebook's cluster-selection analysis to assess the chosen number of groups.
+- Profile clusters using their RFM characteristics.
 
----
+### 3. Similarity-based recommendations
 
-## 📊 Exploratory Data Analysis (EDA)
+- Construct a customer–product interaction representation.
+- Find similar customers using KNN with cosine distance.
+- Recommend products present in similar customers' histories that are absent from the target customer's history.
 
-- Cleaned missing values, removed negative quantities
-- Created RFM features:
-  - **Recency**: Days since last purchase
-  - **Frequency**: Number of orders
-  - **Monetary**: Total spend
-- Visualized correlations and customer distribution
+## Technology
 
----
+Python, Pandas, NumPy, Matplotlib, Seaborn, Scikit-learn, and Jupyter Notebook. The original project notes Streamlit as an optional interface; confirm an application file exists before describing this as a deployed app.
 
-## 📈 Model Building
+## Evaluation and limitations
 
-### 🧩 1. KMeans Clustering
+A useful extension is to evaluate recommendations using a held-out interaction set with Precision@K or Recall@K. The notebook should be consulted for the actual results; no recommendation-quality score is asserted here. Recommendations may be affected by sparse interactions, cold-start users, and transaction-data quality.
 
-- Scaled RFM data using `StandardScaler`
-- Applied `KMeans` clustering (optimal K via elbow method or silhouette score)
-- Assigned each customer to a cluster
+## Author
 
-### 🤝 2. KNN Collaborative Filtering
-
-- Built a **Customer × Product** matrix
-- For a given customer:
-  - Found similar customers using KNN (`cosine` distance)
-  - Recommended products they bought that the target customer hasn’t yet
-
----
-
-## Results
-
-- Customers were effectively segmented into behavioral clusters.
-- Personalized product recommendations were generated using similarity-based filtering.
+Janisha S · [GitHub](https://github.com/Janisha2005) · [LinkedIn](https://www.linkedin.com/in/s-janisha) · [Portfolio](https://janisha2005.github.io/Janisha-S-Portfolio/)
