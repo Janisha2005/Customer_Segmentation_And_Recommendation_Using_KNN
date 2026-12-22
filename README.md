@@ -1,5 +1,14 @@
 # Customer Segmentation and Product Recommendation
 
+<p>
+  <img src="https://img.shields.io/badge/Python-3776AB?style=flat-square&logo=python&logoColor=white" alt="Python">
+  <img src="https://img.shields.io/badge/Pandas-150458?style=flat-square&logo=pandas&logoColor=white" alt="Pandas">
+  <img src="https://img.shields.io/badge/KMeans-Clustering-6C63FF?style=flat-square" alt="KMeans">
+  <img src="https://img.shields.io/badge/KNN-Recommendation-228B22?style=flat-square" alt="KNN">
+  <img src="https://img.shields.io/badge/Scikit--learn-F7931E?style=flat-square&logo=scikitlearn&logoColor=white" alt="Scikit-learn">
+</p>
+
+
 A data-science project that combines RFM-based customer segmentation with similarity-based product recommendations using e-commerce transaction data.
 
 ## Objectives
